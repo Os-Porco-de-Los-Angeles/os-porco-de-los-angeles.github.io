@@ -186,7 +186,7 @@ footer .logos span img{width:60px;height:60px}
   <h3 class="shout" style="margin-top:30px">Brasileirão 2027</h3>
   <p class="note" style="margin-top:6px">Por enquanto a CBF só divulgou a semana de cada rodada. Dia e hora saem mais perto do jogo.</p>
   <div class="br" id="br"></div>
-  <p class="note">Agenda conferida em 21 de dezembro de 2026. Datas e horários podem mudar; antes de sair de casa, confira o post do jogo no Instagram. <span lang="en">All times are Los Angeles time.</span></p>
+  <p class="note">Agenda conferida em 22 de dezembro de 2026. Datas e horários podem mudar; antes de sair de casa, confira o post do jogo no Instagram. <span lang="en">All times are Los Angeles time.</span></p>
 </div></section>
 
 <section class="band dot" id="encontros" style="padding:0;margin-top:40px"><div class="wrap place">
@@ -263,19 +263,22 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const WD=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],MO=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 
-// Agenda 2027 (fonte: Calendário Palmeiras 2027 - horário LA, 21 dez 2026)
+// Agenda 2027 (fonte: Calendário Palmeiras 2027 - horário LA, 22 dez 2026)
 const G=[
- {d:"2027-01-10",m:"Capivariano x Palmeiras",c:"Paulistão"},
- {d:"2027-01-13",m:"Palmeiras x Sardinha",c:"Paulistão",k:1},
- {d:"2027-01-17",m:"Primavera x Palmeiras",c:"Paulistão"},
- {d:"2027-01-20",m:"Guarani x Palmeiras",c:"Paulistão"},
- {d:"2027-01-24",m:"Palmeiras x os Mulambos",c:"Supercopa Rei · final, jogo único · local a definir",big:"Final"},
- {d:"2027-01-24",m:"Palmeiras x Ferroviária",c:"Paulistão · deve mudar de data"},
- {d:"2027-01-31",m:"Palmeiras x Gambá",c:"Paulistão",k:1},
- {d:"2027-02-06",m:"Bambi x Palmeiras",c:"Paulistão",k:1},
- {d:"2027-02-14",m:"Palmeiras x Bragantino",c:"Paulistão"},
+ {d:"2027-01-09",m:"Capivariano x Palmeiras",c:"Paulistão",t:"15h30"},
+ {d:"2027-01-13",m:"Palmeiras x Sardinha",c:"Paulistão",t:"14h30",k:1},
+ {d:"2027-01-16",m:"Primavera x Palmeiras",c:"Paulistão",t:"15h30"},
+ {d:"2027-01-21",m:"Guarani x Palmeiras",c:"Paulistão",t:"14h30"},
+ {d:"2027-01-24",m:"Palmeiras x os Mulambos",c:"Supercopa Rei · final, jogo único · Mané Garrincha, Brasília",t:"11h",big:"Final"},
+ {d:"2027-01-31",m:"Palmeiras x Gambá",c:"Paulistão",t:"11h",k:1},
+ {d:"2027-02-06",m:"Bambi x Palmeiras",c:"Paulistão",t:"11h",k:1},
+ {d:"2027-02-14",m:"Palmeiras x Bragantino",c:"Paulistão",t:"15h30"},
  {d:"2027-02-18",m:"Boca Juniors x Palmeiras",c:"Recopa Sul-Americana · ida, na Bombonera",t:"16h30",big:"Recopa"},
  {d:"2027-02-25",m:"Palmeiras x Boca Juniors",c:"Recopa Sul-Americana · volta, no Nubank Parque",t:"16h30",big:"Recopa"}
+];
+// Jogos sem data: aparecem no fim da agenda até ganharem uma data em G
+const SD=[
+ {m:"Palmeiras x Ferroviária",c:"Paulistão · a data de 24/jan bate com a Supercopa"}
 ];
 const BR=[
  ["27-28 jan","Palmeiras x Fortaleza"],["3-4 fev","Cruzeiro x Palmeiras"],["10-11 fev","Palmeiras x Vasco"],["17-18 fev","Juventude x Palmeiras (deve mudar por causa da Recopa)"],
@@ -286,8 +289,8 @@ const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const t0=new Date();t0.setHours(0,0,0,0);
 const up=G.filter(g=>pd(g.d)>=t0);
 const list=up.length?up:G;
-const dbox=g=>{const x=pd(g.d);return `${WD[x.getDay()]}<b>${x.getDate()}</b>${MO[x.getMonth()]}`};
-$("games").innerHTML=list.map(g=>`<div class="gm${g.big?" big":""}">
+const dbox=g=>{if(!g.d)return "Data a<br>definir";const x=pd(g.d);return `${WD[x.getDay()]}<b>${x.getDate()}</b>${MO[x.getMonth()]}`};
+$("games").innerHTML=[...list,...SD].map(g=>`<div class="gm${g.big?" big":""}">
   <div class="d">${dbox(g)}</div>
   <div><p class="m">${esc(g.m)}${g.k?'<span class="tag">Clássico</span>':""}${g.big?`<span class="tag">${esc(g.big)}</span>`:""}</p><p class="c">${esc(g.c)}</p></div>
   <p class="t${g.t?"":" tbd"}">${g.t?esc(g.t)+"<small>horário de LA</small>":"Hora a confirmar"}</p>
